@@ -67,6 +67,13 @@ public class UsuariosFacade extends AbstractFacade<Usuarios> implements Usuarios
              .setParameter("rolId", admin)
              .getResultList();
     }
+
+    @Override
+    public Usuarios findByAd(String admin) {
+         return (Usuarios) em.createQuery("SELECT u FROM Usuarios u WHERE u.nombreUsuario=:username")
+             .setParameter("username", admin)
+             .getSingleResult();
+    }
     
 }
 

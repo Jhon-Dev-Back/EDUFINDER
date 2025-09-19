@@ -32,10 +32,7 @@
                     </div>
 
                     <div class="profile-container">
-                        <div class="search-container">
-                            <input type="text" id="search-input" placeholder="Filtrar por nombre, especialidad..." />
-                            <button class="btn btn-primary" onclick="buscarUniversidades()">Buscar</button>
-                        </div>
+
 
 
                         <table border="1"  id="t-all" class="jsf-data-tables display nowrap" width="100%"  >
@@ -176,7 +173,7 @@
                                 <label   style="display: none;" for="fecha">Fecha de Registro</label>
                                 <h:inputText style="display: none;" id="fecha" value="#{controllerDeUsuarios.user.fechaRegistro}" required="true" disabled="true" />
                             </div>
-                            <h:messages globalOnly="true" style="color: red" />
+
 
                             <div class="modal-actions">
                                 <h:commandButton value="Cancelar"
@@ -184,11 +181,28 @@
                                                  onclick="closeModal()"
                                                  immediate="true"
                                                  styleClass="btns" />
-                                <h:commandButton value="Editar" action="#{controllerDeUsuarios.actualizarUsuario()}" onclick="return confirm('¿Esta Seguro de  Editar este Usuario?')"  rendered="#{controllerDeUsuarios.user.numeroDocumento != null}" class="btn btn-primary" />
+                                <h:commandButton value="Editar" action="#{controllerDeUsuarios.actualizarUsuario()}" 
 
-                                <h:commandButton value="Guardar" action="#{controllerDeUsuarios.crearUsuarios()}" rendered="#{controllerDeUsuarios.user.numeroDocumento == null}" styleClass="btn btn-primary" />
+                                                 rendered="#{controllerDeUsuarios.user.numeroDocumento != null}" class="btn btn-primary" >
+                                </h:commandButton>
+
+                                <h:commandButton value="Guardar" action="#{controllerDeUsuarios.crearUsuarios()}" 
+                                                 rendered="#{controllerDeUsuarios.user.numeroDocumento == null}" styleClass="btn btn-primary" >
+                                </h:commandButton>
+
                             </div>
                         </div>
+                        <h:messages id="mensajes" globalOnly="true" showDetail="true" style="color: red;"/>
+                        <h:panelGroup  rendered="#{not empty facesContext.messageList}">
+                            <script>
+                                Swal.fire({
+                             icon: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'success' : 'error'}",
+                             title: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'Éxito' : 'Error'}",
+                             text: "#{facesContext.messageList[0].summary}",
+                                    confirmButtonColor: '#efb810'
+                                });
+                            </script>
+                        </h:panelGroup>
                     </h:form>
                 </div>
 
@@ -199,6 +213,8 @@
                 <div class="dev-mode">
                     Modo Desarrollador
                 </div>
+
+
             </ui:define>
 
         </ui:composition>

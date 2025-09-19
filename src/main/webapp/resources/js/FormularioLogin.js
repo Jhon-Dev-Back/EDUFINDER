@@ -73,3 +73,27 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+    const edits = document.querySelectorAll('#edits');
+
+    edits.forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¡No podrás revertir esta acción!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#efb810',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, Editar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    btn.closest('form').submit(); // 🔑 submit manual del form JSF
+                }
+            });
+        });
+    });
+});
+

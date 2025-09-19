@@ -230,7 +230,7 @@ public class controllerDeUsuarios implements Serializable {
         return "inicioDesarrollador.xhtml?faces-redirect=true";
     }
 
-    public String crearUsuarios() {
+    public void crearUsuarios() {
         try {
             user.setRolId(rlf.find(rol.getId()));
             user.setEspecialidadId(spcl.find(esp.getId()));
@@ -247,12 +247,12 @@ public class controllerDeUsuarios implements Serializable {
                     new FacesMessage(FacesMessage.SEVERITY_INFO, "Usuario Registrado Exitosamente", null));
 
         } catch (Exception e) {
-            
+
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_INFO, "Error al Registrar usuario", null));
             e.printStackTrace();
         }
-        return null;
+
     }
 
     public void editarUsuarioUno(Usuarios user) {
@@ -262,7 +262,7 @@ public class controllerDeUsuarios implements Serializable {
         this.tipod.setId(user.getTipoDocumentoId().getId());
     }
 
-    public String actualizarUsuario() {
+    public void actualizarUsuario() {
         try {
             Usuarios usuarioExistente = ufl.find(user.getId());
             if (user.getContraseña() == null || user.getContraseña().trim().isEmpty()) {
@@ -274,21 +274,20 @@ public class controllerDeUsuarios implements Serializable {
             user.setTipoDocumentoId(tp.find(tipod.getId()));
 
             ufl.edit(user);
-           
+
             user = new Usuarios();
             rol = new Roles();
             tipod = new TiposDocumento();
             esp = new Especialidades();
-             FacesContext.getCurrentInstance().addMessage(null,
+            FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_INFO, "Usuario Editado Exitosamente", null));
-            
 
         } catch (Exception e) {
             e.printStackTrace();
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error al editar usuario: " + e.getMessage(), null));
         }
-        return "desarrollador_Temp_Cliente.xhtml?faces-redirect=true";
+
     }
 
     public void EliminarUsuarios(Usuarios user) {
@@ -339,7 +338,7 @@ public class controllerDeUsuarios implements Serializable {
                         break;
                     default:
                         throw new IllegalArgumentException("Especialidad no válida: " + record.get("especialidad"));
-                        
+
                 }
                 usuario.setEspecialidadId(spcl.find(especialidad));
 
@@ -434,6 +433,10 @@ public class controllerDeUsuarios implements Serializable {
                 msg.setText(mensaje);
 
                 Transport.send(msg);
+
+                destinatarios = "";
+                mensaje = "";
+                asunto = "";
             }
 
             FacesContext.getCurrentInstance().addMessage(null,

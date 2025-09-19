@@ -27,14 +27,6 @@ window.onclick = function (event) {
     }
 }
 
-// Mantener estado al recargar
-window.addEventListener("load", () => {
-    const modal = document.querySelector(".cont-email");
-    if (localStorage.getItem("modalOpen") === "true") {
-        modal.style.display = "flex";
-    } else {
-        modal.style.display = "none";
-    }
-});
+
 
 

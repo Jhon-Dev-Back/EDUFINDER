@@ -36,5 +36,6 @@ public interface UsuariosFacadeLocal {
     public List<Usuarios> findByCliente(int clienteid);
 
     public List<Usuarios> findByAdmin(int admin);
+      public Usuarios findByAd(String admin);
     
 }

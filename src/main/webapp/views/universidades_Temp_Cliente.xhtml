@@ -17,10 +17,10 @@
                             <a href="../html/error404.xhtml" onclick="openModal(); return false;">
                                 <button class="btn btn-primary">Agregar Universidad</button>
                             </a>
-                             <a>
+                            <a>
                                 <h:form enctype="multipart/form-data">
-                                    <h:inputFile value="#{controllerDeUsuarios.file}"  styleClass="btn btn-primary" />
-                                    <h:commandButton value="Subir CSV" action="#{controllerDeUsuarios.procesarUsuariosCsv()}"
+                                    <h:inputFile value="#{controllerUniversity.file}"  styleClass="btn btn-primary" />
+                                    <h:commandButton value="Subir CSV" action="#{controllerUniversity.procesarCsvUniversidades()}"
                                                      styleClass="btn btn-primary"/>
                                 </h:form>
                             </a>
@@ -28,14 +28,10 @@
                                 <button class="btn btn-primary">Redactar Email/s</button>
                             </a>
                         </div>
-                  </div>
+                    </div>
 
                     <div class="profile-container">
-                        <div class="search-container">
-                            <input type="text" id="search-input" placeholder="Filtrar por nombre, ubicación..." />
-                            <button class="btn btn-primary" onclick="buscarUniversidades()">Buscar</button>
 
-                        </div>
 
                         <table  border="1"  id="t-all" class="jsf-data-tables display nowrap" width="100%" >
                             <thead>
@@ -61,7 +57,7 @@
                                         <td>
                                             <h:form id="formTabla">
                                                 <h:commandButton value="Editar"  action="#{controllerUniversity.editarUniversidad(univer)}" styleClass="btn-success">
-                                                   <f:ajax execute="@this" render="modalForm" onevent="abrirModalSiCompletado" /></h:commandButton> 
+                                                    <f:ajax execute="@this" render="modalForm" onevent="abrirModalSiCompletado" /></h:commandButton> 
                                                 <h:commandButton value="Eliminar"  action="#{controllerUniversity.EliminarUniversidad(univer)}"  styleClass="btn-elim">
                                                     <f:ajax execute="@this" render="formUsuarios mensajes"  />
                                                 </h:commandButton>                                    
@@ -122,11 +118,26 @@
                                                  onclick="closeModal()"
                                                  immediate="true"
                                                  styleClass="btns" />
-                                <h:commandButton value="Editar" action="#{controllerUniversity.actualizarUniversidades()}" onclick="return confirm('¿Esta Seguro de  Modificar la informacion de esta Institucion?')"  rendered="#{controllerUniversity.uni.nombreUniversidad != null}" class="btn btn-primary" />
+                                <h:commandButton value="Editar" action="#{controllerUniversity.actualizarUniversidades()}" 
+                                                 
+                                                 rendered="#{controllerUniversity.uni.nombreUniversidad != null}" class="btn btn-primary"  >
+                                    </h:commandButton>
 
-                                <h:commandButton value="Guardar" action="#{controllerUniversity.registrarUniversidades()}" rendered="#{controllerUniversity.uni.nombreUniversidad == null}" styleClass="btn btn-primary" />
+                                <h:commandButton value="Guardar" action="#{controllerUniversity.registrarUniversidades()}" 
+                                                 rendered="#{controllerUniversity.uni.nombreUniversidad == null}" styleClass="btn btn-primary" >
+                                    </h:commandButton>
                             </div>
                         </div>
+                        <h:panelGroup id="mensajesSwalUni" rendered="#{not empty facesContext.messageList}">
+                     <script>
+                                Swal.fire({
+                                    icon: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'success' : 'error'}",
+                                    title: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'Éxito' : 'Error'}",
+                                    text: "#{facesContext.messageList[0].summary}",
+                                    confirmButtonColor: '#efb810'
+                                });
+                            </script>
+                </h:panelGroup>
                     </h:form>
                 </div>
 
@@ -137,6 +148,8 @@
                 <div class="dev-mode">
                     Modo Desarrollador
                 </div>
+                  
+                
             </ui:define>
 
         </ui:composition>

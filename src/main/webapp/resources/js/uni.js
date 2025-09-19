@@ -51,14 +51,3 @@ $(document).ready(function () {
         buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
     });
 });
-
-// ✅ Esta función se llama al hacer clic en el botón "Buscar"
-function buscarUniversidades() {
-    const valor = document.getElementById("search-input").value;
-    tablaUniversidade.search(valor).draw(); // Aplica el filtro en la tabla
-
-    document.getElementById("search-input").addEventListener("keyup", function () {
-        const valor = this.value;
-        tablaUniversidade.search(valor).draw();
-    });
-}

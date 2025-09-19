@@ -32,10 +32,7 @@
                     </div>
 
                     <div class="profile-container">
-                        <div class="search-container">
-                            <input type="text" id="search-input" placeholder="Filtrar por nombre, especialidad..." />
-                            <button class="btn btn-primary" onclick="buscarUniversidades()">Buscar</button>
-                        </div>
+                       
 
                         <table border="1"  id="t-all" class="jsf-data-tables display nowrap" width="100%"  >
                             <thead>
@@ -175,7 +172,7 @@
                                 <label   style="display: none;" for="fecha">Fecha de Registro</label>
                                 <h:inputText style="display: none;" id="fecha" value="#{controllerDeUsuarios.user.fechaRegistro}" required="true" disabled="true" />
                             </div>
-                            <h:messages globalOnly="true" style="color: red" />
+                            
 
                             <div class="modal-actions">
                                 <h:commandButton value="Cancelar"
@@ -185,52 +182,32 @@
                                                  styleClass="btns" />
                                 <h:commandButton value="Editar"
                                                  action="#{controllerDeUsuarios.actualizarUsuario()}" 
-                                                 onclick="return confirm('¿Esta Seguro de  Editar este Usuario?')"  
+                                                  
                                                  rendered="#{controllerDeUsuarios.user.numeroDocumento != null}" 
-                                                 class="btn btn-primary" ><f:ajax execute="@form" render="@form mensajesSwal" /></h:commandButton>
+                                                 class="btn btn-primary" ></h:commandButton>
 
 
                                 <h:commandButton value="Guardar" 
                                                  action="#{controllerDeUsuarios.crearUsuarios()}" 
                                                  rendered="#{controllerDeUsuarios.user.numeroDocumento == null}" 
-                                                 styleClass="btn btn-primary" ><f:ajax execute="@form" render="@form mensajesSwal" /></h:commandButton>
+                                                 styleClass="btn btn-primary" ></h:commandButton>
 
                             </div>
                         </div>
+                        <h:messages  globalOnly="true" style="color: red" />
+                        <h:panelGroup  rendered="#{not empty facesContext.messageList}">
+                     <script>
+                                Swal.fire({
+                                    icon: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'success' : 'error'}",
+                                    title: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'Éxito' : 'Error'}",
+                                    text: "#{facesContext.messageList[0].summary}",
+                                    confirmButtonColor: '#efb810'
+                                });
+                            </script>
+                </h:panelGroup>
                     </h:form>
                 </div>
-
-                <h:panelGroup  id="mensajesSwal" rendered="#{facesContext.maximumSeverity.ordinal eq 0}">
-                    <script>
-                        document.addEventListener("DOMContentLoaded", function () {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Operacion Realizada con Exito',
-                                text: "#{facesContext.messageList[0].summary}",
-                                confirmButtonColor: '#1F2937'
-                            }).then(() => {
-                                window.location.href = 'desarrollador_Temp_Cliente.xhtml';
-                            });
-                        });
-                    </script>
-                </h:panelGroup>
-
-
-                <h:panelGroup id="mensajesSwalError"  rendered="#{facesContext.maximumSeverity.ordinal ge 2}">
-                    <script>
-                        document.addEventListener("DOMContentLoaded", function () {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: "#{facesContext.messageList[0].summary}",
-                                confirmButtonColor: '#f00'
-                            });
-                        });
-                    </script>
-                </h:panelGroup>
-                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-                        integrity="sha384-kenU1KFdBIe4zVF0s0G1RWuH61DGLwZJEdK2Kadq2F9CUG65"
-                crossorigin="anonymous"></script>
+                
 
 
             </ui:define>
