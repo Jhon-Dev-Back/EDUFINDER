@@ -46,13 +46,13 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <ui:repeat value="#{controllerUniversity.listarUniversidades()}"  var="univer" >
+                                <ui:repeat value="#{controllerUniversity.obtenerUniversidades()}"  var="univer" >
                                     <tr>
                                         <td>#{univer.id}</td>
                                         <td>#{univer.nombreUniversidad}</td>
-                                        <td>#{univer.ciudadId.nombre}</td>
+                                       <td>#{univer.nombreCiudad}</td>
                                         <td>#{univer.contactoEmail}</td>
-                                        <td>#{univer.creadoPor.nombres}</td>
+                                      <td>#{univer.nombreCreador}</td>
                                         <td>#{univer.fechaRegistro}</td>
                                         <td>
                                             <h:form id="formTabla">
@@ -72,7 +72,7 @@
                 </div>
 
                 <div id="modal" class="modal" style="display:none;">
-                    <h:form id="modalForm">
+                    <h:form id="modalForm"> 
                         <div class="modal-content">
                             <div class="">
                                 <h1>Editar y/o Agregar Universidad</h1>
@@ -81,20 +81,20 @@
 
                             <div class="form-group">
                                 <label for="nombre">Nombre Institucional</label>
-                                <h:inputText id="nombre" value="#{controllerUniversity.uni.nombreUniversidad}" required="true" />
-                            </div>
-                            <div class="form-group">
-                                <label for="creadopor">Creado Por</label>
-                                <h:selectOneMenu id="creadopor" value="#{controllerUniversity.idUsuarioSeleccionado}">
-                                    <f:selectItem itemLabel="Seleccione Usuario Responsable" itemValue="" />
-                                    <f:selectItems value="#{controllerDeUsuarios.listarUsuariosAdmin()}" />
+                                <h:inputText id="nombre" value="#{controllerUniversity.undt.nombreUniversidad}" required="true" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="creadopor">Creado Por</label>
+                                    <h:selectOneMenu id="creadopor" value="#{controllerUniversity.undt.id_us}">
+                                        <f:selectItem itemLabel="Seleccione Usuario Responsable" itemValue="" />
+                                        <f:selectItems value="#{controllerDeUsuarios.listarUsuariosAdmin()}" />
 
-                                </h:selectOneMenu>
-                            </div>
+                                    </h:selectOneMenu>
+                                </div>
 
                             <div class="form-group">
                                 <label for="especialidad">Ciudad:</label>
-                                <h:selectOneMenu id="especialidad" value="#{controllerUniversity.ciu.id}">
+                                <h:selectOneMenu id="especialidad" value="#{controllerUniversity.undt.id_c}">
                                     <f:selectItem itemLabel="Seleccione una Ciudad" itemValue="" />
                                     <f:selectItems value="#{controllerUniversity.listarCiudades()}" />
 
@@ -104,27 +104,28 @@
 
                             <div class="form-group">
                                 <label for="email">Correo Institucional:</label>
-                                <h:inputText id="email" value="#{controllerUniversity.uni.contactoEmail}" required="true" />
+                                <h:inputText id="email" value="#{controllerUniversity.undt.contactoEmail}" required="true" />
                             </div>
 
                             <div class="form-group">
                                 <label   style="display: none;" for="fecha">Fecha de Registro</label>
-                                <h:inputText style="display: none;" id="fecha" value="#{controllerUniversity.uni.fechaRegistro}" required="true" disabled="true" />
+                                <h:inputText style="display: none;" id="fecha" value="#{controllerUniversity.undt.fechaRegistro}" required="true" disabled="true" />
                             </div>
                             <h:messages globalOnly="true" style="color: red" />
 
                             <div class="modal-actions">
                                 <h:commandButton value="Cancelar"
                                                  onclick="closeModal()"
+                                               
                                                  immediate="true"
                                                  styleClass="btns" />
                                 <h:commandButton value="Editar" action="#{controllerUniversity.actualizarUniversidades()}" 
                                                  
-                                                 rendered="#{controllerUniversity.uni.nombreUniversidad != null}" class="btn btn-primary"  >
+                                                 rendered="#{controllerUniversity.undt.nombreUniversidad != null}" class="btn btn-primary"  >
                                     </h:commandButton>
 
                                 <h:commandButton value="Guardar" action="#{controllerUniversity.registrarUniversidades()}" 
-                                                 rendered="#{controllerUniversity.uni.nombreUniversidad == null}" styleClass="btn btn-primary" >
+                                                 rendered="#{controllerUniversity.undt.nombreUniversidad== null}" styleClass="btn btn-primary" >
                                     </h:commandButton>
                             </div>
                         </div>

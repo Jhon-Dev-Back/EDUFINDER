@@ -24,6 +24,30 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
     display: flex;
     justify-content: space-between;
     align-items: center;
+    
+}
+
+.health{
+    
+      
+    padding: 15px;
+   
+  display: flex;
+  
+}
+
+.sweet{
+    
+    width: 320px;
+        background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 20px;
   
 }
 
@@ -34,4 +58,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
     justify-content: center; /* centra los elementos horizontalmente */
     gap: 20px;
 }
+
+.heal .graficContent .graph-card{
+    
+    margin-left: 90px;
+}
+
+
+
 

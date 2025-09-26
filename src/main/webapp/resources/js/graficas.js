@@ -31,7 +31,7 @@ window.addEventListener("load", function () {
             plugins: {
                 title: {
                     display: true,
-                    text: 'Usuarios por Rol',
+                    text: 'Usuarios Registrados por Rol',
                     color: '#1F2937',
                     font: {
                         size: 20,
@@ -94,7 +94,7 @@ window.addEventListener("load", function () {
             plugins: {
                 title: {
                     display: true,
-                    text: 'Usuarios por Edad',
+                    text: 'Usuarios Registrados por Edad',
                     color: '#1F2937',
                     font: {
                         size: 20,
@@ -136,11 +136,11 @@ window.addEventListener("load", function () {
     const backgroundColorsEspe = ['#36a2eb', '#ffcd56', '#9966ff', '#ff9f40', ' #1c6cc2'];
 
     new Chart(document.getElementById("usuariosPorEspecialidadChart"), {
-        type: 'pie',
+        type: 'bar',
         data: {
             labels: labels,
             datasets: [{
-                    label: 'Usuarios por Especialidad',
+                    label: 'Usuarios  por Especialidad',
                     data: values,
                     backgroundColor: backgroundColorsEspe.slice(0, values.length),
                     borderColor: 'rgba(54, 162, 235, 1)',
@@ -152,7 +152,7 @@ window.addEventListener("load", function () {
             plugins: {
                 title: {
                     display: true,
-                    text: 'Usuarios por Especialidad',
+                    text: 'Usuarios Registrados por Especialidad',
                     color: '#1F2937',
                     font: {
                         size: 20,
@@ -195,7 +195,7 @@ window.addEventListener("load", function () {
     const backgroundColorsCiud = ['#36a2eb', '#ffcd56', '#9966ff', '#ff9f40', ' #1c6cc2'];
 
  new Chart(document.getElementById("UniverPorCiudadChart"), {
-        type: 'bar',
+        type: 'pie',
         data: {
             labels: labels,
             datasets: [{
@@ -211,7 +211,7 @@ window.addEventListener("load", function () {
             plugins: {
                 title: {
                     display: true,
-                    text: 'Universidades Por Ciudad',
+                    text: 'Universidades Registrados Por Ciudad',
                     color: '#1F2937',
                     font: {
                         size: 20,

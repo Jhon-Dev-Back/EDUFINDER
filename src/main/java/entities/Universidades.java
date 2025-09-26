@@ -71,6 +71,8 @@ public class Universidades implements Serializable {
         this.id = id;
     }
 
+     
+
     public Universidades(Integer id, String nombreUniversidad, Date fechaRegistro) {
         this.id = id;
         this.nombreUniversidad = nombreUniversidad;

@@ -4,14 +4,19 @@
  */
 package controller;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import entities.Ciudades;
 import entities.Universidades;
 import entities.Usuarios;
+import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import javax.inject.Named;
 import javax.enterprise.context.SessionScoped;
 import java.io.Serializable;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -20,6 +25,7 @@ import javax.faces.application.FacesMessage;
 import javax.faces.context.FacesContext;
 import javax.faces.model.SelectItem;
 import javax.servlet.http.Part;
+import model.UniversidadesDTO;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
 import services.CiudadesFacadeLocal;
@@ -35,6 +41,7 @@ import services.UsuariosFacadeLocal;
 public class controllerUniversity implements Serializable {
 
     Universidades uni = new Universidades();
+     UniversidadesDTO undt = new UniversidadesDTO();
     Ciudades ciu = new Ciudades();
     Usuarios user = new Usuarios();
     private Integer idUsuarioSeleccionado;
@@ -53,6 +60,14 @@ public class controllerUniversity implements Serializable {
     UsuariosFacadeLocal ufl;
 
     public controllerUniversity() {
+    }
+
+    public UniversidadesDTO getUndt() {
+        return undt;
+    }
+
+    public void setUndt(UniversidadesDTO undt) {
+        this.undt = undt;
     }
 
     public Part getFile() {
@@ -123,12 +138,17 @@ public class controllerUniversity implements Serializable {
 
     public String registrarUniversidades() {
         try {
+             
+            
             uni.setFechaRegistro(new Date());
-            uni.setCiudadId(cl.find(ciu.getId()));
-            Usuarios usuarioSeleccionado = ufl.find(idUsuarioSeleccionado);
-            uni.setCreadoPor(usuarioSeleccionado);
+            uni.setCiudadId(cl.find(undt.getId_c()));
+            
+            Usuarios ust = ufl.find(undt.getId_us());
+            uni.setCreadoPor(ust);
+            uni.setContactoEmail(undt.getContactoEmail());
+            uni.setNombreUniversidad(undt.getNombreUniversidad());
             this.unfl.create(uni);
-            uni = new Universidades();
+            undt = new UniversidadesDTO();
             ciu = new Ciudades();
 
             FacesContext context = FacesContext.getCurrentInstance();
@@ -146,42 +166,68 @@ public class controllerUniversity implements Serializable {
         return null;
     }
 
-    public String EliminarUniversidad(Universidades uni) {
+    public String EliminarUniversidad(UniversidadesDTO unidto) {
         try {
-            this.unfl.remove(uni);
-            FacesContext context = FacesContext.getCurrentInstance();
-            FacesMessage fm = new FacesMessage(FacesMessage.SEVERITY_INFO, "Universidad Eliminada Exitosamente", "MSG_INFO");
-            context.addMessage(null, fm);
+            
+          
+            this.unfl.remove(unfl.find(unidto.getId()));
+             FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Operacion exitosa al Eliminar Universidad" , null));
         } catch (Exception e) {
-              FacesContext context = FacesContext.getCurrentInstance();
-            FacesMessage fm = new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error al Eliminar Universidad", "MSG_ERROR");
-            context.addMessage(null, fm);
+             FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error al Eliminar Universidad" + e.getMessage(), null));
         }
         return "inicioSesionUniversidad.xhtml?faces-redirect=true";
     }
 
-    public void editarUniversidad(Universidades uni) {
+    public void editarUniversidad(UniversidadesDTO unis) {
 
-        this.uni = uni;
-
-        // Evitar null pointer en ciudad
-       
-            this.ciu.setId(uni.getCiudadId().getId());
-            this.idUsuarioSeleccionado = uni.getCreadoPor().getId();
-
+            this.undt = unis;
+            Usuarios ust = ufl.find(undt.getId_us());
+            uni.setCreadoPor(ust);
+            Ciudades ciudad = cl.find(this.undt.getId_c());
+            ciu.setId(ciudad.getId());
     }
 
     public String actualizarUniversidades() {
         try {
 
-          this.uni.setCiudadId(cl.find(ciu.getId()));
-            Usuarios usuarioSeleccionado = ufl.find(idUsuarioSeleccionado);
-            this.uni.setCreadoPor(usuarioSeleccionado);
+          int ciudad;
+        
+        switch (undt.getNombreCiudad()) {
+            case "Bogota":
+                    ciudad =1;
+                break;
+            case "Barranquilla":
+                ciudad =4;
+                break;
+            case "Medellin":
+                ciudad =2;
+                break;
+            case "Cali":
+                ciudad =3;
+                break;
+            case "Bucaramanga":
+                ciudad =5;
+                break;
+            default:
+                throw new AssertionError();
+        }
+          
+       
+        this.uni.setId(undt.getId());
+          this.uni.setCiudadId(cl.find(ciudad));
+          
+            this.uni.setCreadoPor(ufl.find(undt.getId_us()));
+            
+           this.uni.setNombreUniversidad(undt.getNombreUniversidad());
+           
+           this.uni.setContactoEmail(undt.getContactoEmail());
+           this.uni.setFechaRegistro(undt.getFechaRegistro());
 
             this.unfl.edit(uni);
-            FacesContext context = FacesContext.getCurrentInstance();
-            FacesMessage fm = new FacesMessage(FacesMessage.SEVERITY_INFO, "Informacion de Universidad Editada Exitosamente", null);
-            context.addMessage(null, fm);
+             FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Informacion de Universidad Editada Exitosamente", "MSG_INFO"));
 
         } catch (Exception e) {
             
@@ -242,4 +288,36 @@ public class controllerUniversity implements Serializable {
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error al procesar CSV: " + e.getMessage(), null));
         }
     }
+    
+    
+public List<UniversidadesDTO> obtenerUniversidades() {
+    String urls = "http://localhost:8084/univer";
+    try {
+        URL us = new URL(urls);
+        HttpURLConnection conn = (HttpURLConnection) us.openConnection();
+        conn.setRequestMethod("GET");
+        conn.setRequestProperty("Accept", "application/json");
+
+        if (conn.getResponseCode() != 200) {
+            throw new RuntimeException("Failed : HTTP error code : " + conn.getResponseCode());
+        }
+
+        BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+        StringBuilder json = new StringBuilder();
+        String output;
+        while ((output = br.readLine()) != null) {
+            json.append(output);
+        }
+
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.readValue(json.toString(), new TypeReference<List<UniversidadesDTO>>() {});
+        
+    } catch (Exception e) {
+        e.printStackTrace();
+         FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error al Cargar las Universidades desde la web: " + e.getMessage(), null));
+        return null;
+    }
+}
+
 }

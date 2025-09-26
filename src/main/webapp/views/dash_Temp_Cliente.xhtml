@@ -22,41 +22,55 @@
                             </h:form>
                         </a>
                     </div>
-                    <div class="heal">
-                        <div id="graficContent"  class="graficContent">
-                            <h:form id="form">
-                                <h:inputHidden id="usuariosPorRolData" value="#{dashboard.jsonUsuariosPorRol}" />
-                            </h:form>
-                            <div class="dashboard-card graph-cards">
-                                <div class="card-title"></div>
-                                <canvas id="usuariosPorRolChart" width="320" height="300"></canvas>
+                    <div class="health">
+                        <div class="sweet">
+                            <div id="graficContent"  class="graficContent">
+                                <h:form id="form">
+                                    <h:inputHidden id="usuariosPorRolData" value="#{dashboard.jsonUsuariosPorRol}" />
+                                </h:form>
+                                <div class="dashboard-card graph-cards">
+                                    <div class="card-title"></div>
+                                    <canvas id="usuariosPorRolChart" width="280" height="300"></canvas>
+                                </div>
                             </div>
+                        </div>
+                        <div class="sweet">
+                            <div id="graficContent"  class="graficContent">
 
-
+                                <h:form id="formciu">
+                                    <h:inputHidden id="UniverPorCiudad" value="#{dashboard.jsonUniversidadesPorCiudad}" />
+                                </h:form>
+                                <div class="dashboard-card graph-card">
+                                    <div class="card-title"></div>
+                                    <canvas id="UniverPorCiudadChart" width="320" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sweet">
+                            <div id="graficContent"  class="graficContent">
+                                <h:form id="formedad">
+                                    <h:inputHidden id="usuariosPorEdad" value="#{dashboard.jsonUsuariosPorEdad}" />
+                                </h:form>
+                                <div class="dashboard-card graph-card">
+                                    <div class="card-title"></div>
+                                    <canvas id="usuariosPorEdadChart" width="280" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="heal">
+                        <div  class="graficContent">
                             <h:form id="formesp">
                                 <h:inputHidden id="usuariosPorEspecialidad" value="#{dashboard.jsonUsuariosPorEspecialidad}" />
                             </h:form>
                             <div class="dashboard-card graph-card">
                                 <div class="card-title"></div>
-                                <canvas id="usuariosPorEspecialidadChart" width="320" height="300"></canvas>
-                            </div>
-                            <h:form id="formedad">
-                                <h:inputHidden id="usuariosPorEdad" value="#{dashboard.jsonUsuariosPorEdad}" />
-                            </h:form>
-                            <div class="dashboard-card graph-card">
-                                <div class="card-title"></div>
-                                <canvas id="usuariosPorEdadChart" width="320" height="300"></canvas>
-                            </div>
-                            <h:form id="formciu">
-                                <h:inputHidden id="UniverPorCiudad" value="#{dashboard.jsonUniversidadesPorCiudad}" />
-                            </h:form>
-                            <div class="dashboard-card graph-card">
-                                <div class="card-title"></div>
-                                <canvas id="UniverPorCiudadChart" width="320" height="300"></canvas>
+                                <canvas id="usuariosPorEspecialidadChart" width="800" height="300"></canvas>
                             </div>
                         </div>
                     </div>
                 </div>
+
             </ui:define>
         </ui:composition>
 

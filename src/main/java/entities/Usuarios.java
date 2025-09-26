@@ -115,6 +115,10 @@ public class Usuarios implements Serializable {
         this.id = id;
     }
 
+     public Usuarios(String nombres) {
+        this.nombres = nombres;
+    }
+
     public Usuarios(Integer id, String nombres, String primerApellido, String numeroDocumento, String correoElectronico, String nombreUsuario, String contraseña, Date fechaRegistro) {
         this.id = id;
         this.nombres = nombres;
