@@ -1,7 +1,7 @@
 
 
 function openModal() {
-    document.getElementById('modal').style.display = 'block';
+    document.getElementById('modales').style.display = 'block';
     modal.style.display = 'block';
     const content = modal.querySelector('.modal-content');
     if (content)
@@ -16,7 +16,7 @@ function abrirModalSiCompletado(data) {
 
 // Cerrar modal
 function closeModal() {
-    document.getElementById('modal').style.display = 'none';
+    document.getElementById('modales').style.display = 'none';
     const form = document.getElementById('modalForm');
     if (form) {
         form.reset();

@@ -3,8 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/JavaScript.js to edit this template
  */
 
-
-
 window.addEventListener("load", function () {
     let rawData = document.getElementById("form:usuariosPorRolData").value;
     let data = JSON.parse(rawData);
@@ -48,8 +46,8 @@ window.addEventListener("load", function () {
                     }
                 },
                 tooltip: {
-                    titleColor: '#36a2eb', // Color del título del tooltip
-                    bodyColor: '#36a2eb'   // Color del cuerpo del tooltip
+                    titleColor: '#36a2eb',
+                    bodyColor: '#36a2eb'   
                 }
             },
             scales: {

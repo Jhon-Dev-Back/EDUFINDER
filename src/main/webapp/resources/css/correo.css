@@ -1,5 +1,5 @@
 .cont-email{
-    background-color: #0a2449;
+    background-color: #1F2937;
     width: 500px;
     height: 500px;
     display: flex;
@@ -100,7 +100,7 @@ i{
 
 .fi-rr-x{
     font-size: 17px;
-    font-weight: 700px;
+    font-weight: 700;
     margin-left: 255px;
 }
 
@@ -112,7 +112,7 @@ i:hover{
 
 /* Caja del modal */
 .cont-email {
-    background-color: #0a2449;
+    background-color: #1F2937;
     width: 475px;          /* más pequeño para esquina */
     height: 450px;
     position: fixed;       /* se queda fija */

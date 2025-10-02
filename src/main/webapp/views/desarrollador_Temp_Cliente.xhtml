@@ -15,9 +15,9 @@
                     <div class="header">
                         <h1>Listado de Profesionales</h1>
                         <div>
-                            <a href="../html/error404.xhtml" onclick="openModal(); return false;">
-                                <button class="btn btn-primary">Agregar Profesional</button>
-                            </a>
+                            
+                            <button class="btn btn-primary" onclick="openModal()">Agregar Profesional</button>
+                            
                             <a>
                                 <h:form enctype="multipart/form-data">
                                     <h:inputFile value="#{controllerDeUsuarios.file}"  styleClass="btn btn-primary" />
@@ -44,7 +44,7 @@
                                     <td style="display: none;"></td>
                                     <th>Especialidad</th>
                                     <th>Correo Electrónico</th>
-                                    <th>Nombre de Usuario</th>
+                                    <th>Username</th>
                                     <th>Edad</th>
                                     <td style="display: none;"></td>
                                     <th>Documento</th>
@@ -93,7 +93,7 @@
 
 
                 <!-- Modal para agregar profesional -->
-                <div id="modal" class="modal" style="display:none;">
+                <div id="modales" class="modales" style="display:none;">
                     <h:form id="modalForm">
                         <div class="modal-content">
                             <div class="">
@@ -192,10 +192,10 @@
                                                  rendered="#{controllerDeUsuarios.user.numeroDocumento == null}" 
                                                  styleClass="btn btn-primary" ></h:commandButton>
 
-                            </div>
+                            </div> 
                         </div>
                         <h:messages  globalOnly="true" style="color: red" />
-                        <h:panelGroup  rendered="#{not empty facesContext.messageList}">
+                        <h:panelGroup id="SwalPerfil" rendered="#{not empty facesContext.messageList}">
                      <script>
                                 Swal.fire({
                                     icon: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'success' : 'error'}",

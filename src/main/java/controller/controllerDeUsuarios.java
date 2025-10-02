@@ -290,16 +290,7 @@ public class controllerDeUsuarios implements Serializable {
 
     }
 
-    public void EliminarUsuarios(Usuarios user) {
-        try {
-            ufl.remove(user);
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Usuario Eliminado Exitosamente", null));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
+    
     public void procesarUsuariosCsv() {
         try (Reader reader = new InputStreamReader(file.getInputStream())) {
             Iterable<CSVRecord> records = CSVFormat.DEFAULT.withFirstRecordAsHeader().parse(reader);
@@ -414,7 +405,7 @@ public class controllerDeUsuarios implements Serializable {
             Session session = Session.getInstance(props, new javax.mail.Authenticator() {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication("jhonerrtes1@gmail.com", "ktfbhlbichgmhvop");
+                    return new PasswordAuthentication("jhonerrtes1@gmail.com", "bzqcspwvdhadnxdk");
                 }
             });
 
@@ -452,4 +443,15 @@ public class controllerDeUsuarios implements Serializable {
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error inesperado: " + e.getMessage(), null));
         }
     }
+    
+     public void EliminarUsuarios(Usuarios user) {
+        try {
+            ufl.remove(user);
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Usuario Eliminado Exitosamente", null));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
 }

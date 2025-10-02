@@ -6,7 +6,7 @@ function openEmailModal() {
     const checkboxes = document.querySelectorAll(".user-checkbox:checked");
     const correos = Array.from(checkboxes).map(cb => cb.value);
 
-    // Buscar input JSF por sufijo de id
+  
     const destinatariosInput = document.querySelector('[id$="destinatarios"]');
     if (destinatariosInput) {
         destinatariosInput.value = correos.join(", ");

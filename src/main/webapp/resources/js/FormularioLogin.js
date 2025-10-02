@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 cancelButtonText: 'Cancelar'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    btn.closest('form').submit(); // 🔑 submit manual del form JSF
+                    btn.closest('form').submit();
                 }
             });
         });

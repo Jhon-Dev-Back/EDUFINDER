@@ -41,6 +41,20 @@
                 <h:link outcome="registro1" value="Regístrate aquí" />
             </h:panelGroup>
         </h:panelGroup>
+          <h:panelGroup id="mensajesSwalUni" rendered="#{not empty facesContext.messageList}">
+                        <script>
+                            Swal.fire({
+                                icon: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'success' : 'error'}",
+                                title: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'Éxito' : 'Error'}",
+                                text: "#{facesContext.messageList[0].summary}",
+                                confirmButtonColor: '#efb810'
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    window.location = "#{facesContext.externalContext.requestContextPath}/inicioDeSesion1.xhtml";
+                                }
+                            });
+                        </script>
+                    </h:panelGroup>
     </h:form>
 </h:body>
 </html>

@@ -4,8 +4,9 @@
 */
 
 .cnt {
-    flex-grow: 1;
+  width: 800px;
     padding: 20px;
+    margin-left: 25%;
 }
 
 .hdr {
@@ -87,3 +88,5 @@
     justify-content: space-between;
     margin-top: 20px;
 }
+
+

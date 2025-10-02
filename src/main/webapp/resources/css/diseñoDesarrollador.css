@@ -24,6 +24,16 @@ body {
     transition: background-color 0.3s;
 }
 
+.a{
+     background:  #1F2937;
+    color: #fff;
+    display: block;
+    padding: 15px;
+    transition: background-color 0.3s;
+    border: 1px #fff solid;
+    cursor: pointer;
+    font-size: 17px;
+}
 .sidebar a:hover {
     background-color: #374151;
 }
@@ -191,7 +201,7 @@ body {
 }
 
 /* Modal */
-.modal {
+.modales {
     display: none;
     position: fixed;
     z-index: 1;
@@ -203,7 +213,7 @@ body {
     background-color: rgba(0,0,0,0.4);
 }
 
-.modal-content {
+.modales .modal-content {
     background-color: #fefefe;
     margin: 10% auto;
     padding: 20px;
@@ -213,38 +223,30 @@ body {
     max-width: 600px;
 }
 
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-}
 
-.close {
+.modales .modal-content .close {
     color: #aaa;
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
 }
 
-.close:hover {
+.modales .modal-content .close:hover {
     color: #000;
 }
 
-.form-group {
+.modales .modal-content .form-group {
     margin-bottom: 15px;
 }
 
-.form-group label {
+.modales .modal-content .form-group label {
     display: block;
     margin-bottom: 5px;
     font-weight: bold;
 }
 
-.form-group input, 
-.form-group select {
+.modales .modal-content .form-group input, 
+.modales .modal-content .form-group select {
     width: 100%;
     padding: 8px;
     border: 1px solid #ddd;
@@ -252,57 +254,30 @@ body {
     box-sizing: border-box;
 }
 
-.modal-actions {
+.modales .modal-content .modal-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 20px;
 }
 
-/* Notificación */
-.notification {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 15px;
-    background-color: #10B981;
-    color: white;
-    border-radius: 4px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.2);
-    display: none;
-    z-index: 1000;
-}
 
-/* Modo desarrollador */
-.dev-mode {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background-color: #1F2937;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 20px;
-    font-size: 12px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.2);
-    display: none;
-}
-/* Contenedor del buscador */
 .dataTables_filter {
     margin-bottom: 20px;
     display: flex;
-    justify-content: flex-end; /* A la derecha */
+    justify-content: flex-end; 
     align-items: center;
     gap: 8px;
 }
 
-/* Texto "Buscar:" */
+
 .dataTables_filter label {
     font-weight: bold;
     color: #1F2937;
     font-size: 14px;
 }
 
-/* Input del buscador */
+
 .dataTables_filter input {
     padding: 8px 14px;
     border-radius: 6px;
@@ -313,7 +288,6 @@ body {
     box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
 }
 
-/* Efecto al enfocar */
 .dataTables_filter input:focus {
     border-color: rgb(0, 139, 139);
     box-shadow: 0 0 5px rgba(0, 139, 139, 0.5);
@@ -321,10 +295,10 @@ body {
 }
 
 
-.modal-content {
+.modales .modal-content {
   
    height: 450px;
-    overflow-y: auto; /* Habilita scroll solo si es necesario */
+    overflow-y: auto; 
     border-radius: 8px;
 }
 
@@ -477,13 +451,7 @@ body {
     font-weight: bold;
     border-radius: 5px;
 }
-.modal-content .modal-header{
-    background-color:  rgb(0, 139, 139) !important;
-    color: #fff;
-}
-.modal-content  .modal-header .btn-close{
-    background-color: #fff !important;
-}
+
 .btn-success{
 
     background-color: rgb(0, 139, 139) !important;
@@ -522,4 +490,106 @@ body {
 .dt-button.btn-imp {
     background-color: #6c757d !important;
     color: white !important;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal .modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    width: 80%;
+    max-width: 600px;
+}
+
+.modal-dialog {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh; 
+    margin: 0 auto;
+     border-radius: 12px;
+}
+
+.modal-content {
+    max-width: 350px; 
+    width: 100%;
+  
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    border: 2px solid rgb(0, 139, 139);
+    overflow: hidden;
+    border-radius: 6px;
+     border-radius: 12px;
+}
+
+.modal-cabecera-personalizada {
+    background-color: #1F2937;
+    color: #fff;
+    font-weight: bold;
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 1.1rem;
+     border-radius: 12px 12px 0 0;
+}
+
+.modal-cuerpo-personalizado {
+    background-color: #ffffff;
+    color: #1F2937;
+    padding: 10px;
+    text-align: center;
+    line-height: 1.4;
+     border-radius: 0 0 12px 12px;
+}
+
+.modal-cuerpo-personalizado h2{
+    color: #1F2937;
+    
+}
+
+.botons{
+    display: flex;
+}
+.modal-boton-cancelar {
+    background-color: #0d6ef7 !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 8px 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-left: 20px;
+}
+.modal-boton-cancelar:hover {
+    background-color: #1CA0F2 !important;
+    
+}
+
+.modal-boton-confirmar {
+    background-color: #1F2937 !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 8px 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+     margin-left: 100px;
+}
+.modal-boton-confirmar:hover {
+    background-color: #efb810 !important;
 }
